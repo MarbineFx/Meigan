@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#07130f" />
+  <meta name="description" content="Lóng — Mandarin that turns study into real understanding." />
+  <title>Lóng — Learn Mandarin for Real</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <div id="confetti" class="confetti-layer" aria-hidden="true"></div>
+
+  <main id="root"></main>
+
+  <template id="landing-template">
+    <section class="landing-shell">
+      <nav class="landing-nav">
+        <button class="brand-button" data-action="go-home" aria-label="Lóng home">
+          <span class="brand-mark">龍</span><span class="brand-word">Lóng</span>
+        </button>
+        <div class="nav-actions">
+          <button class="btn btn-ghost" data-action="open-auth" data-mode="login">Log in</button>
+          <button class="btn btn-primary compact" data-action="open-auth" data-mode="signup">Start free</button>
+        </div>
+      </nav>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Mandarin, rebuilt around real fluency</div>
+          <h1>Don’t just study Mandarin.<br><span>Start understanding it.</span></h1>
+          <p class="hero-sub">Speak, listen, read, type, and remember. Lóng trains the skills you actually need for real Chinese conversations.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary hero-cta" data-action="open-auth" data-mode="signup">Begin your first conversation <span>→</span></button>
+            <button class="btn btn-ghost hero-secondary" data-action="demo-lesson">Try a 2-minute lesson</button>
+          </div>
+          <div class="hero-proof">
+            <div><strong>5</strong><span>skills trained</span></div>
+            <div><strong>HSK</strong><span>aligned path</span></div>
+            <div><strong>∞</strong><span>smart review</span></div>
+          </div>
+        </div>
+
+        <div class="hero-product-wrap">
+          <div class="glow-orb orb-a"></div><div class="glow-orb orb-b"></div>
+          <div class="product-card hero-app-card">
+            <div class="mini-topbar"><span class="mini-logo">龍</span><span class="mini-pill">🔥 12 day streak</span></div>
+            <div class="progress-head"><div><small>YOUR PATH</small><h3>Survival Mandarin</h3></div><strong>38%</strong></div>
+            <div class="progress-track"><div style="width:38%"></div></div>
+            <div class="lesson-preview active"><div class="lesson-orb">你好</div><div><b>First Conversation</b><span>Greetings · Introductions</span></div><span class="lesson-status">▶</span></div>
+            <div class="lesson-preview"><div class="lesson-orb muted">一二三</div><div><b>Numbers that stick</b><span>0–100 · Prices · Age</span></div><span class="lesson-status lock">○</span></div>
+            <div class="phrase-card">
+              <div class="phrase-label">SPEAK THIS</div><div class="phrase-hanzi">我叫 Meigan。</div><div class="phrase-pinyin">Wǒ jiào Meigan.</div><div class="phrase-meaning">My name is Meigan.</div>
+              <div class="voice-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <section class="feature-strip">
+        <article><span class="feature-icon">声</span><h3>Train your ear</h3><p>Native-style audio drills and listening without subtitles.</p></article>
+        <article><span class="feature-icon">调</span><h3>Master the tones</h3><p>Dedicated tone training instead of hoping you “pick it up.”</p></article>
+        <article><span class="feature-icon">字</span><h3>Actually read Hanzi</h3><p>Pinyin slowly disappears as your character recognition grows.</p></article>
+        <article><span class="feature-icon">聊</span><h3>Use real conversations</h3><p>Restaurant, taxi, university, travel and everyday scenarios.</p></article>
+      </section>
+
+      <section class="world-section">
+        <div class="section-kicker">MANDARIN WORLD</div>
+        <h2>Learn inside situations you’ll actually face.</h2>
+        <p>Every world combines vocabulary, listening, speaking and choices. You learn the language in context instead of memorizing isolated words.</p>
+        <div class="world-grid">
+          <article class="world-card"><span>☕</span><b>Coffee Shop</b><small>Order naturally</small></article>
+          <article class="world-card"><span>✈</span><b>Airport</b><small>Navigate travel</small></article>
+          <article class="world-card"><span>🍜</span><b>Restaurant</b><small>Eat like a local</small></article>
+          <article class="world-card"><span>🚕</span><b>Taxi</b><small>Get around</small></article>
+          <article class="world-card locked"><span>🎓</span><b>University</b><small>Unlock at Level 8</small></article>
+          <article class="world-card locked"><span>💼</span><b>Business</b><small>Unlock at Level 16</small></article>
+        </div>
+      </section>
+
+      <footer class="landing-footer"><div class="brand-button"><span class="brand-mark">龍</span><span class="brand-word">Lóng</span></div><span>Mandarin that stays with you.</span></footer>
+    </section>
+  </template>
+
+  <template id="auth-template">
+    <section class="auth-shell">
+      <button class="back-button" data-action="go-home">← Back</button>
+      <div class="auth-panel">
+        <div class="brand-button centered"><span class="brand-mark">龍</span><span class="brand-word">Lóng</span></div>
+        <div class="auth-copy"><span class="eyebrow">YOUR MANDARIN JOURNEY</span><h1 id="auth-title">Create your account</h1><p id="auth-subtitle">Your progress, streaks and reviews follow you everywhere.</p></div>
+        <form id="auth-form" class="auth-form">
+          <label id="name-field">Name<input id="auth-name" type="text" autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input id="auth-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></label>
+          <button class="btn btn-primary auth-submit" type="submit">Create account</button>
+        </form>
+        <div class="auth-divider"><span>or</span></div>
+        <button class="btn btn-outline full" data-action="guest-login">Explore as guest</button>
+        <p class="auth-switch">Already learning with us? <button data-action="switch-auth">Log in</button></p>
+        <p class="tiny-note">Guest progress is saved on this device. Add Supabase keys in <code>config.js</code> for cloud accounts.</p>
+      </div>
+    </section>
+  </template>
+
+  <template id="app-template">
+    <section class="app-shell">
+      <aside class="sidebar">
+        <button class="brand-button sidebar-brand" data-action="nav" data-page="learn"><span class="brand-mark">龍</span><span class="brand-word">Lóng</span></button>
+        <nav class="side-nav">
+          <button class="active" data-action="nav" data-page="learn"><span>⌂</span>Learn</button>
+          <button data-action="nav" data-page="practice"><span>◎</span>Practice</button>
+          <button data-action="nav" data-page="speak"><span>声</span>Speak</button>
+          <button data-action="nav" data-page="review"><span>↻</span>Review <i id="review-badge" class="nav-badge">0</i></button>
+          <button data-action="nav" data-page="profile"><span>人</span>Profile</button>
+        </nav>
+        <div class="sidebar-card"><span class="sidebar-card-icon">🔥</span><div><strong id="side-streak">1</strong><small>day streak</small></div></div>
+        <button class="logout-link" data-action="logout">Log out</button>
+      </aside>
+      <main class="app-main">
+        <header class="mobile-topbar"><button class="brand-button" data-action="nav" data-page="learn"><span class="brand-mark">龍</span><span class="brand-word">Lóng</span></button><div class="mobile-stats"><span>🔥 <b id="mobile-streak">1</b></span><span>✦ <b id="mobile-xp">0</b></span></div></header>
+        <div id="page-content"></div>
+      </main>
+      <nav class="bottom-nav">
+        <button class="active" data-action="nav" data-page="learn"><span>⌂</span><small>Learn</small></button>
+        <button data-action="nav" data-page="practice"><span>◎</span><small>Practice</small></button>
+        <button data-action="nav" data-page="speak"><span>声</span><small>Speak</small></button>
+        <button data-action="nav" data-page="review"><span>↻</span><small>Review</small></button>
+        <button data-action="nav" data-page="profile"><span>人</span><small>Profile</small></button>
+      </nav>
+    </section>
+  </template>
+</body>
+</html>
